@@ -1,178 +1,270 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>FlipCalc Local — Interactive Slide Deck (PPTX)</title>
+  <meta name="theme-color" content="#0f1412" />
+  <title>FlipCalc Local — Slides (PPTX)</title>
   <style>
     :root {
-      --bg: #0F1412;
-      --surface: #16221E;
-      --accent: #34D399;
+      --bg: #0f1412;
+      --surface: #16221e;
+      --border: #223b32;
+      --accent: #34d399;
       --accent-dark: #059669;
-      --text: #ECFDF5;
-      --muted: #94B5A7;
+      --text: #ecfdf5;
+      --muted: #94b5a7;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+      margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
     }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 56px; }
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 850; font-size: 1.05rem; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .hright { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .langs {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .langs button {
+      border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; font-family: inherit;
+    }
+    .langs button.active { background: var(--accent); color: #051618; }
     .btn {
-      border: 1px solid rgba(255,255,255,.16); background: var(--surface); color: var(--text);
-      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      text-decoration: none; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; font-family: inherit;
     }
+    .btn:hover { border-color: var(--accent); }
     .btn.primary { background: var(--accent); color: #051618; border-color: transparent; font-weight: 800; }
-    main {
-      flex: 1; display: grid; place-items: center; padding: 18px;
-    }
+    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Live Deck Stage (RIGHT ON TOP!) */
+    .deck-top { margin-top: 16px; }
     .stage {
-      width: min(980px, 100%);
-      aspect-ratio: 16 / 9;
-      min-height: 390px;
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,.12);
-      border-top: 6px solid var(--accent);
-      border-radius: 20px;
-      padding: clamp(20px, 4vw, 48px);
+      width: 100%; aspect-ratio: 16 / 9; min-height: 360px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 5px solid var(--accent); border-radius: 18px;
+      padding: clamp(18px, 3.6vw, 40px);
       display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 24px 60px rgba(0,0,0,.45);
-      position: relative;
-      overflow: hidden;
-      touch-action: pan-y;
+      box-shadow: 0 20px 50px rgba(0,0,0,.42); touch-action: pan-y;
     }
-    .kicker { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
-    .slide-title { font-size: clamp(1.55rem, 4vw, 2.75rem); font-weight: 900; margin: 10px 0 0; line-height: 1.12; letter-spacing: -.02em; }
-    .subtitle { color: var(--muted); font-size: clamp(.98rem, 2vw, 1.25rem); margin-top: 10px; max-width: 720px; line-height: 1.45; }
-    .cover-head { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
-    .cover-head img { width: clamp(54px, 8vw, 84px); height: clamp(54px, 8vw, 84px); border-radius: 20px; }
-    .bullets { display: grid; gap: 11px; margin: 18px 0 6px; }
+    .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+    .slide-title { font-size: clamp(1.38rem, 3.4vw, 2.35rem); font-weight: 900; margin: 6px 0 0; line-height: 1.18; }
+    .subtitle { color: var(--muted); font-size: clamp(.94rem, 1.8vw, 1.18rem); margin: 8px 0 0; line-height: 1.48; }
+    .cover-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .cover-head img { width: clamp(50px, 7vw, 76px); height: clamp(50px, 7vw, 76px); border-radius: 16px; flex-shrink: 0; }
+    .bullets { display: grid; gap: 9px; margin: 14px 0 4px; }
     .bullet {
-      background: rgba(0,0,0,.22); border-left: 4px solid var(--accent);
-      padding: 13px 16px; border-radius: 12px; font-size: clamp(.92rem, 1.6vw, 1.12rem); line-height: 1.4;
+      background: rgba(0,0,0,.22); border-inline-start: 4px solid var(--accent);
+      padding: 11px 14px; border-radius: 11px; font-size: clamp(.88rem, 1.5vw, 1.05rem); line-height: 1.42;
     }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 7px; margin-top: 12px; }
-    th { background: var(--accent-dark); color: #fff; text-align: left; padding: 11px 14px; font-size: 13px; }
-    th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; text-align: center; }
-    td { background: rgba(0,0,0,.22); padding: 11px 14px; font-size: clamp(.86rem, 1.4vw, 1rem); }
-    td:first-child { border-radius: 10px 0 0 10px; } td:last-child { border-radius: 0 10px 10px 0; text-align: center; color: var(--accent); font-weight: 800; }
-    td:nth-child(2), th:nth-child(2) { text-align: center; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
-    .plan {
-      background: rgba(0,0,0,.24); border: 1px solid rgba(255,255,255,.12);
-      border-radius: 14px; padding: 18px 12px; text-align: center;
+    table.cmp { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-top: 10px; }
+    table.cmp th { background: var(--accent-dark); color: #fff; text-align: start; padding: 9px 12px; font-size: 12.5px; }
+    table.cmp th:nth-child(2), table.cmp th:nth-child(3), table.cmp td:nth-child(2), table.cmp td:nth-child(3) { text-align: center; }
+    table.cmp td { background: rgba(0,0,0,.22); padding: 9px 12px; font-size: clamp(.84rem, 1.35vw, .96rem); }
+    table.cmp td:nth-child(3) { color: var(--accent); font-weight: 800; }
+    .plans-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 12px 0; }
+    .plan-mini {
+      background: rgba(0,0,0,.24); border: 1px solid var(--border); border-radius: 13px; padding: 14px 10px; text-align: center;
     }
-    .plan.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .plan .pn { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-    .plan .pp { font-size: 1.4rem; font-weight: 900; margin: 6px 0 2px; }
-    .plan .pd { font-size: 12px; color: var(--muted); }
-    .cta {
+    .plan-mini.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .plan-mini .pn { font-size: 11.5px; font-weight: 800; color: var(--accent); }
+    .plan-mini .pp { font-size: 1.2rem; font-weight: 900; margin: 4px 0 2px; direction: ltr; unicode-bidi: isolate; }
+    .plan-mini .pd { font-size: 11px; color: var(--muted); }
+    .cta-box {
       background: var(--accent-dark); border: 1px solid var(--accent);
-      padding: 14px 18px; border-radius: 14px; text-align: center; font-weight: 700; font-size: .95rem;
+      padding: 11px 14px; border-radius: 12px; text-align: center; font-weight: 700; font-size: .9rem;
     }
-    .stage-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--muted); padding-top: 12px;
-    }
+    .stage-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); padding-top: 10px; }
     .controls {
-      display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 16px 24px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 10px; flex-wrap: wrap;
     }
-    .dots { display: flex; gap: 7px; }
-    .dot { width: 9px; height: 9px; border-radius: 99px; background: rgba(255,255,255,.22); border: 0; padding: 0; cursor: pointer; }
-    .dot.active { width: 24px; background: var(--accent); }
+    .nav-grp { display: flex; align-items: center; gap: 8px; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.22); border: 0; padding: 0; cursor: pointer; }
+    .dot.active { width: 22px; background: var(--accent); }
+    .hint { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+    /* Landing sections below live slides */
+    .hero-below { text-align: center; padding: 30px 8px 18px; }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--accent); color: var(--accent); font-size: 11.5px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero-below h1 { font-size: clamp(1.55rem, 4vw, 2.3rem); margin: 0 0 10px; line-height: 1.2; }
+    .hero-below p { max-width: 640px; margin: 0 auto 18px; color: var(--muted); }
+    .sec-title { font-size: 1.2rem; font-weight: 850; margin: 28px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 16px; }
+    .card h3 { margin: 0 0 6px; color: var(--accent); font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .price { font-size: 1.4rem; font-weight: 900; margin: 6px 0; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .best-card { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    ol.how { padding-inline-start: 20px; color: var(--muted); font-size: .92rem; line-height: 1.7; }
+    ol.how strong { color: var(--text); }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 6px; font-weight: 600; }
     @media (max-width: 680px) {
-      .stage { aspect-ratio: auto; min-height: 470px; }
+      .stage { aspect-ratio: auto; min-height: 440px; }
+      .controls { justify-content: center; }
     }
-  </style>
+     .stage { min-height: 460px; }</style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html"><img src="logo.png" alt="" /><span>FlipCalc Local</span></a>
-    <div class="actions">
-      <a class="btn" href="index.html">← Back</a>
-      <a class="btn" href="deck.pptx" download>⬇ Download .pptx</a>
-      <a class="btn primary" href="mailto:touat.mustapha001@gmail.com?subject=FlipCalc%20Local%20Pro%20License">Order Pro</a>
-    </div>
-  </header>
-
-  <main>
-    <div class="stage" id="stage" aria-live="polite"></div>
-  </main>
-
-  <div class="controls">
-    <button class="btn" id="prevBtn">← Prev</button>
-    <div class="dots" id="dots"></div>
-    <button class="btn" id="nextBtn">Next →</button>
-    <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="logo.png" alt="FlipCalc Local" /><span>FlipCalc Local</span></a>
+      <div class="hright">
+        <div class="langs" role="group" aria-label="Language">
+          <button data-lang="ar" class="active">العربية</button>
+          <button data-lang="fr">FR</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <a class="btn sm" id="backBtn" href="index.html"></a>
+        <a class="btn sm primary" id="orderTop" href="#"></a>
+      </div>
+    </header>
+    <section class="deck-top">
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="controls">
+        <div class="nav-grp">
+          <button class="btn sm" id="prevBtn"></button>
+          <div class="dots" id="dots"></div>
+          <button class="btn sm" id="nextBtn"></button>
+        </div>
+        <div class="nav-grp">
+          <button class="btn sm" id="fsBtn"></button>
+          <a class="btn sm primary" id="dlPptx" href="deck.pptx" download></a>
+        </div>
+      </div>
+      <div class="hint" id="slideHint"></div>
+    </section>
   </div>
-
   <script>
-    const DECK = {"name": "FlipCalc Local", "tagline": "Offline Reseller Fee Calculator & Inventory Log", "email": "touat.mustapha001@gmail.com", "plans": [["Monthly", "300 DZD", "30-day offline key"], ["Quarterly", "750 DZD", "90-day offline key"], ["Yearly", "2,500 DZD", "365-day offline key"], ["Lifetime", "5,000 DZD", "Pay once, forever"]], "slides": [{"kicker": "RESELLERS & THRIFT FLIPPERS  •  v1.0.0", "title": "FlipCalc Local", "subtitle": "Compare net profit across 5 marketplaces in 2 seconds — 100% offline.", "bullets": ["eBay (US/UK) • Vinted (US/UK/EU) • Depop • Poshmark • Mercari", "Zero ads • Zero subscriptions • EN / FR / AR (RTL)", "Built for low-signal thrift stores, bins & flea markets"], "notes": "Exact integer minor-unit math verified between Python and Dart."}, {"kicker": "THE PROBLEM", "title": "Stop Guessing Margins in Thrift Aisles", "bullets": ["Cross-listing suites charge $10–$60/mo just for basic tracking", "Free calculator apps flood you with ads & stale fee formulas", "Zero cell signal inside thrift stores & storage units", "Surprised by promoted-listing fees, shipping cuts & tiers"], "notes": "Protects slim flipping margins from day one."}, {"kicker": "THE SOLUTION", "title": "Know Your Exact Profit Before Buying", "bullets": ["Enter Buy, Sell, Shipping, Packaging & Promoted % once", "Ranked profit cards highlight BEST marketplace & LOSS warnings", "Instant Net Profit, Margin %, ROI % & exact Breakeven Price", "Verified Dec 2026 fee rules + editable local custom rules"], "notes": "Pulls optional static HTTPS fees_v1.json updates without needing an app reinstall."}, {"kicker": "BUILT & VERIFIED FEATURES", "title": "From Sourcing to Tax CSV in One App", "bullets": ["1-Tap 'Save to Inventory' straight from the profit calculator", "Sourced → Listed → Sold workflow with SKU/bin & thumbnails", "Pro Profit Dashboard with realized profit, capital tied up & bar chart", "Formula-safe CSV tax export & full JSON backup/restore"], "notes": "All 11 shared Python↔Dart fee parity fixtures match to ±0 minor units."}, {"kicker": "PRIVACY & ACCURACY", "title": "Cross-Verified Math. Zero Tracking.", "bullets": ["Integer minor-unit cents & basis-point math (no float bugs)", "Handles $0 sell, $0 gifted buy & negative profit safely", "Only INTERNET permission for optional static JSON refreshes", "Never scrapes marketplace logins or uploads your sourcing costs"], "notes": "Custom user-edited fee rules are never overwritten by remote sync."}, {"kicker": "FREE VS. PRO", "title": "Unlimited Calculator Forever. Pro Tracks Scale.", "table": [["Feature", "Free", "Pro"], ["Unlimited 5-app profit calculator", "✓", "✓"], ["Manual fee editing & custom platforms", "✓", "✓"], ["Saved inventory items", "Up to 20", "Unlimited"], ["Profit / ROI Dashboard & Bar Chart", "—", "✓"], ["Sold CSV tax export & JSON backup", "—", "✓"]], "notes": "Avoids locking existing saved items even if a license expires."}, {"kicker": "GET STARTED TODAY", "title": "Simple Transparent Pro Plans", "pricing": true, "cta": "Open FlipCalc Local → tap Pro → Send Email to Order with your Device Code for a personal FC1. key.", "notes": "One good thrift flip pays for an entire year of Pro."}]};
-    let idx = 0;
-    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DATA = {"name": "FlipCalc Local", "email": "touat.mustapha001@gmail.com", "plans": [{"id": "monthly", "price": "300 DZD", "ar": "شهري", "fr": "Mensuel", "en": "Monthly", "dur_ar": "30 يوماً", "dur_fr": "30 jours", "dur_en": "30 days"}, {"id": "quarterly", "price": "750 DZD", "ar": "ربع سنوي", "fr": "Trimestriel", "en": "Quarterly", "dur_ar": "90 يوماً", "dur_fr": "90 jours", "dur_en": "90 days"}, {"id": "yearly", "price": "2,500 DZD", "ar": "سنوي", "fr": "Annuel", "en": "Yearly", "dur_ar": "365 يوماً", "dur_fr": "365 jours", "dur_en": "365 days"}, {"id": "lifetime", "price": "5,000 DZD", "ar": "مدى الحياة", "fr": "À vie", "en": "Lifetime", "dur_ar": "مرة واحدة فقط", "dur_fr": "Paiement unique", "dur_en": "Pay once, forever"}], "headline": {"ar": "احسب صافي ربحك في 5 منصات خلال ثانيتين — دون إنترنت", "fr": "Comparez votre profit sur 5 plateformes — 100% hors ligne.", "en": "Compare net profit across 5 marketplaces — 100% offline."}, "lead": {"ar": "حاسبة رسوم eBay و Vinted و Depop و Poshmark و Mercari مع سجل مخزون ورسوم محدثة.", "fr": "Calculateur de frais eBay, Vinted, Depop, Poshmark & Mercari avec suivi de stock.", "en": "Exact profit, margin, ROI & breakeven for eBay, Vinted, Depop, Poshmark & Mercari."}, "features": {"ar": [["مقارنة فورية لـ 5 منصات", "ترتيب تلقائي للأعلى ربحاً مع شارة الأفضل / الخسارة."], ["دقة حسابية متطابقة", "أعداد صحيحة مطابقة بين Python و Dart بلا خطأ سنت واحد."], ["تحديث الرسوم بلا تحديث التطبيق", "تعديل يدوي أو تحديث JSON آمن من GitHub Pages."], ["سجل مخزون ولوحة أرباح", "تتبع الشراء والعرض والبيع مع رسم بياني وتصدير CSV."]], "fr": [["Comparaison 5 applis", "Classement instantané du meilleur profit net."], ["Maths vérifiées", "Parité exacte Python ↔ Dart au centime près."], ["Frais modifiables", "Édition locale ou rafraîchissement JSON HTTPS."], ["Stock & dashboard", "Suivi Acheté/En vente/Vendu, graphique & export CSV."]], "en": [["5-App Instant Compare", "Auto-ranked profit cards with BEST / LOSS badges."], ["Cross-Verified Math", "Exact Python ↔ Dart parity to ±0 minor units."], ["Refreshable Fee Rules", "Edit locally or pull static HTTPS fees_v1.json."], ["Inventory & Charts", "Sourced/Listed/Sold log, fl_chart & CSV tax export."]]}, "slides": {"ar": [{"k": "إعادة البيع • v1.0.0", "t": "FlipCalc Local", "s": "قارن صافي ربحك في 5 منصات خلال ثانيتين — 100% دون إنترنت.", "b": ["eBay (US/UK) • Vinted (US/UK/EU) • Depop • Poshmark • Mercari", "بلا إعلانات • بلا اشتراكات • عربي / فرنسي / إنجليزي", "مصمم لمتاجر السلع المستعملة والأسواق ضعيفة الإشارة"]}, {"k": "المشكلة", "t": "توقف عن تخمين هامش الربح", "b": ["برامج النشر تكلف 10$–60$/شهر لمجرد متابعة بسيطة", "حاسبات مجانية مملوءة بالإعلانات ورسومها قديمة", "ضعف الشبكة داخل الأسواق والمخازن", "مفاجآت رسوم الإعلانات المروّجة والشحن والفئات"]}, {"k": "الحل", "t": "اعرف ربحك الدقيق قبل الشراء", "b": ["أدخل الشراء، البيع، الشحن، التغليف ونسبة الترويج مرة واحدة", "بطاقات مرتبة تعرض أفضل منصة وتحذيرات الخسارة", "صافي الربح، الهامش، العائد ROI ونقطة التعادل فوراً", "رسوم ديسمبر 2026 موثّقة وقابلة للتعديل محلياً"]}, {"k": "مزايا مبنية ومختبرة", "t": "من الشراء إلى ملف CSV الضريبي", "b": ["زر حفظ مباشر من الحاسبة إلى المخزون بضغطة واحدة", "مسار: مقتنى ← معروض ← مباع مع SKU وصور مصغّرة", "لوحة أرباح برو مع رأس المال المحجوز ورسم بياني", "تصدير CSV آمن للمحاسب ونسخة احتياطية JSON كاملة"]}, {"k": "الدقة والخصوصية", "t": "حسابات موثّقة. صفر تتبع.", "b": ["حسابات بالأعداد الصحيحة ونقاط الأساس bps بلا أخطاء", "يتعامل بأمان مع سعر 0$ والربح السلبي", "إذن INTERNET فقط لجلب تحديثات JSON الاختيارية", "لا يلمس حساباتك أو يرفع أسعار شرائك أبداً"]}, {"k": "مجاني مقابل برو", "t": "حاسبة مجانية للأبد. وبرو للتوسع.", "tbl": [["الميزة", "مجاني", "برو"], ["حاسبة 5 منصات غير محدودة", "✓", "✓"], ["تعديل الرسوم ومنصات مخصصة", "✓", "✓"], ["سجل المخزون المحفوظ", "حتى 20", "غير محدود"], ["لوحة الأرباح والرسم البياني", "—", "✓"], ["تصدير CSV ونسخة JSON", "—", "✓"]]}, {"k": "ابدأ الآن", "t": "أسعار واضحة وبلا اشتراك تلقائي", "pricing": true, "cta": "افتح FlipCalc Local ← اضغط برو ← إرسال بريد للطلب مع رمز جهازك (مفتاح FC1.)."}], "fr": [{"k": "REVENDEURS • v1.0.0", "t": "FlipCalc Local", "s": "Comparez votre profit sur 5 plateformes en 2s — hors ligne.", "b": ["eBay (US/UK) • Vinted (US/UK/EU) • Depop • Poshmark • Mercari", "Zéro pub • Zéro abonnement • AR / FR / EN (RTL)", "Pensé pour les friperies et brocantes sans réseau"]}, {"k": "LE PROBLÈME", "t": "Arrêtez de deviner vos marges", "b": ["Les suites coûtent 10$–60$/mois pour un suivi simple", "Calculateurs gratuits bourrés de pubs et obsolètes", "Pas de réseau dans les dépôts et friperies", "Frais surprises sur la promo et la livraison"]}, {"k": "LA SOLUTION", "t": "Connaissez votre profit avant d'acheter", "b": ["Saisissez achat, vente, port, emballage & promo % une fois", "Cartes triées avec badges MEILLEUR et PERTE", "Profit net, marge %, ROI % et seuil de rentabilité", "Frais vérifiés déc. 2026 + édition manuelle locale"]}, {"k": "FONCTIONNALITÉS", "t": "De l'achat jusqu'au CSV fiscal", "b": ["Sauvegarde 1 tap vers l'inventaire", "Flux Acheté → En vente → Vendu avec SKU et photo", "Dashboard Pro : capital immobilisé & graphique", "Export CSV sûr & sauvegarde JSON complète"]}, {"k": "PRÉCISION", "t": "Maths vérifiées. Zéro suivi.", "b": ["Calculs entiers et points de base sans bug flottant", "Gère proprement 0$, cadeaux et pertes", "INTERNET uniquement pour JSON statiques optionnels", "Ne touche jamais vos comptes marketplace"]}, {"k": "GRATUIT VS PRO", "t": "Calculateur illimité gratuit à vie.", "tbl": [["Fonction", "Gratuit", "Pro"], ["Calculateur 5 applis illimité", "✓", "✓"], ["Règles perso & édition locale", "✓", "✓"], ["Articles en stock", "20 max", "Illimité"], ["Dashboard & graphique ROI", "—", "✓"], ["Export CSV & backup JSON", "—", "✓"]]}, {"k": "COMMENCER", "t": "Formules Pro transparentes", "pricing": true, "cta": "Ouvrez FlipCalc Local → Pro → Commander par e-mail (clé FC1.)."}], "en": [{"k": "RESELLERS • v1.0.0", "t": "FlipCalc Local", "s": "Compare net profit across 5 marketplaces in 2s — offline.", "b": ["eBay (US/UK) • Vinted (US/UK/EU) • Depop • Poshmark • Mercari", "Zero ads • Zero subscriptions • AR / FR / EN (RTL)", "Built for low-signal thrift stores & bins"]}, {"k": "THE PROBLEM", "t": "Stop Guessing Margins in Thrift Aisles", "b": ["Cross-listing suites charge $10–$60/mo", "Free calculators flood you with ads & stale fees", "Zero cell signal inside thrift stores", "Surprise promoted-listing & shipping fee cuts"]}, {"k": "THE SOLUTION", "t": "Know Your Exact Profit Before Buying", "b": ["Enter Buy, Sell, Shipping, Packaging & Promoted % once", "Ranked cards highlight BEST app & LOSS warnings", "Instant Net Profit, Margin %, ROI % & Breakeven", "Verified Dec 2026 fees + editable local rules"]}, {"k": "BUILT & VERIFIED", "t": "From Sourcing to Tax CSV in One App", "b": ["1-Tap 'Save to Inventory' straight from calculator", "Sourced → Listed → Sold with SKU & thumbnails", "Pro Dashboard with tied-up capital & bar chart", "Formula-safe CSV & full JSON backup/restore"]}, {"k": "PRIVACY & ACCURACY", "t": "Cross-Verified Math. Zero Tracking.", "b": ["Integer minor-unit cents & bps math (zero float bugs)", "Handles $0 sell, gifted stock & negative profit", "Only INTERNET for optional static JSON refreshes", "Never scrapes marketplace accounts"]}, {"k": "FREE VS. PRO", "t": "Unlimited Calculator Forever.", "tbl": [["Feature", "Free", "Pro"], ["Unlimited 5-app calculator", "✓", "✓"], ["Manual editing & custom rules", "✓", "✓"], ["Saved inventory items", "Up to 20", "Unlimited"], ["Profit Dashboard & bar chart", "—", "✓"], ["CSV tax export & JSON backup", "—", "✓"]]}, {"k": "GET STARTED", "t": "Simple Transparent Pro Plans", "pricing": true, "cta": "Open FlipCalc Local → Pro → Send Email to Order (FC1. key)."}]}, "ui": {"ar": {"orderBtn": "اطلب مفتاح برو عبر البريد", "downloadPptx": "تحميل PPTX", "fullscreen": "ملء الشاشة", "openDeck": "فتح العرض كاملاً", "back": "← العودة", "prev": "السابق", "next": "التالي", "featuresTitle": "أبرز المزايا", "plansTitle": "الباقات والأسعار الشفافة", "howTitle": "كيف تحصل على النسخة الكاملة (دون اشتراك تلقائي)؟", "howSteps": "<li>افتح التطبيق ← اضغط على <strong>برو</strong> ← اختر الباقة ← اضغط <strong>إرسال بريد للطلب</strong> (يُضاف رمز جهازك تلقائياً).</li><li>نرد عليك بمعلومات الدفع (RIP / بريدي موب).</li><li>بعد التأكيد نرسل لك مفتاح <strong>Ed25519</strong> خاصاً بجهازك — تفعيل فوري دون إنترنت!</li>", "privacy": "سياسة الخصوصية", "updates": "update.json", "fees": "fees_v1.json", "allApps": "كل التطبيقات", "slideHint": "اسحب أو استخدم الأسهم للتنقل بين الشرائح", "offlineBadge": "100% دون إنترنت • بلا إعلانات • بلا حساب", "bestTag": "الأفضل", "emailSub": "طلب ترخيص برو — ", "emailBody": "سلام، أرغب في تفعيل ترخيص برو لتطبيق {name}.\nالباقة: شهري / ربع سنوي / سنوي / مدى الحياة\nرمز الجهاز: (الصقه من التطبيق)\nيرجى إرسال معلومات الدفع RIP / بريدي موب.", "footerNote": "توزيع مباشر وآمن • لا إعلانات • لا خوادم سحابية"}, "fr": {"orderBtn": "Commander une clé Pro", "downloadPptx": "Télécharger PPTX", "fullscreen": "Plein écran", "openDeck": "Ouvrir en grand", "back": "← Retour", "prev": "Précédent", "next": "Suivant", "featuresTitle": "Fonctionnalités clés", "plansTitle": "Tarifs simples et transparents", "howTitle": "Comment activer la version Pro ?", "howSteps": "<li>Ouvrez l'appli → <strong>Pro</strong> → choisissez votre formule → <strong>Commander par e-mail</strong> (votre code appareil est inclus).</li><li>Nous répondons avec les coordonnées RIP / BaridiMob.</li><li>Dès confirmation, vous recevez votre clé <strong>Ed25519</strong> unique — activation 100% hors ligne !</li>", "privacy": "Confidentialité", "updates": "update.json", "fees": "fees_v1.json", "allApps": "Toutes les applis", "slideHint": "Glissez ou utilisez les flèches pour parcourir", "offlineBadge": "100% Hors ligne • Zéro pub • Sans compte", "bestTag": "TOP", "emailSub": "Demande de licence Pro — ", "emailBody": "Bonjour,\nJe souhaite activer la licence Pro pour {name}.\nFormule : Mensuel / Trimestriel / Annuel / À vie\nCode appareil : (collez depuis l'appli)\nMerci d'envoyer vos coordonnées RIP / BaridiMob.", "footerNote": "Distribution directe • Zéro pub • Zéro cloud"}, "en": {"orderBtn": "Order Pro Key by Email", "downloadPptx": "Download PPTX", "fullscreen": "Fullscreen", "openDeck": "Open Full Deck", "back": "← Back", "prev": "Prev", "next": "Next", "featuresTitle": "Key Features", "plansTitle": "Simple Transparent Plans", "howTitle": "How to Activate Pro (No Auto-Renew Traps)", "howSteps": "<li>Open the app → tap <strong>Pro</strong> → pick a plan → tap <strong>Send Email to Order</strong> (your Device Code is included automatically).</li><li>We reply with RIP / BaridiMob payment details.</li><li>Once verified, you receive your unique <strong>Ed25519</strong> offline license key!</li>", "privacy": "Privacy Policy", "updates": "update.json", "fees": "fees_v1.json", "allApps": "All Apps", "slideHint": "Swipe or use arrow keys to browse slides", "offlineBadge": "100% Offline • Zero Ads • No Account", "bestTag": "BEST", "emailSub": "Pro License Request — ", "emailBody": "Hello,\nI would like to order a Pro license for {name}.\nPlan: Monthly / Quarterly / Yearly / Lifetime\nDevice Code: (paste from app)\nPlease reply with RIP / BaridiMob payment details.", "footerNote": "Direct offline APK • Zero ads • Zero cloud"}}};
+  let LANG = localStorage.getItem('siteLang_flipcalc_local') || 'ar';
+  if (!DATA.ui[LANG]) LANG = 'ar';
+  let IDX = 0;
 
-    function render() {
-      const s = DECK.slides[idx];
-      let body = '';
-      if (idx === 0) {
-        body = `<div>
-          <div class="cover-head"><img src="logo.png" alt="" /><div><div class="kicker">${esc(s.kicker)}</div><h1 class="slide-title">${esc(s.title)}</h1></div></div>
-          <p class="subtitle">${esc(s.subtitle)}</p>
-          <div class="bullets">${s.bullets.map(b => `<div class="bullet">${esc(b)}</div>`).join('')}</div>
-        </div>`;
-      } else if (s.table) {
-        const [head, ...rows] = s.table;
-        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
-          <table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      } else if (s.pricing) {
-        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
-          <div class="plans">${DECK.plans.map(([n,p,d]) => `<div class="plan ${n==='Lifetime'?'best':''}"><div class="pn">${esc(n)}</div><div class="pp">${esc(p)}</div><div class="pd">${esc(d)}</div></div>`).join('')}</div>
-          <div class="cta">${esc(s.cta)}</div></div>`;
-      } else {
-        body = `<div><div class="kicker">${esc(s.kicker)}</div><h2 class="slide-title">${esc(s.title)}</h2>
-          <div class="bullets">${s.bullets.map(b => `<div class="bullet">${esc(b)}</div>`).join('')}</div></div>`;
-      }
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-      document.getElementById('stage').innerHTML = `${body}
-        <div class="stage-foot"><span>${esc(DECK.name)} • Offline • Zero Ads</span><strong style="color:var(--accent)">${idx + 1} / ${DECK.slides.length}</strong></div>`;
+  function mailHref(lang) {
+    const u = DATA.ui[lang];
+    const sub = u.emailSub + DATA.name;
+    const body = u.emailBody.replace('{name}', DATA.name);
+    return `mailto:${DATA.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+  }
 
-      document.getElementById('dots').innerHTML = DECK.slides.map((_, i) =>
-        `<button class="dot ${i===idx?'active':''}" aria-label="Slide ${i+1}" onclick="go(${i})"></button>`
-      ).join('');
-      document.getElementById('prevBtn').disabled = idx === 0;
-      document.getElementById('nextBtn').disabled = idx === DECK.slides.length - 1;
+  function renderSlide() {
+    const u = DATA.ui[LANG];
+    const slides = DATA.slides[LANG];
+    const s = slides[IDX];
+    let body = '';
+    if (IDX === 0) {
+      body = `<div>
+        <div class="cover-head"><img src="logo.png" alt="" /><div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div></div></div>
+        <p class="subtitle">${esc(s.s)}</p>
+        <div class="bullets">${s.b.map(x => `<div class="bullet">${esc(x)}</div>`).join('')}</div>
+      </div>`;
+    } else if (s.tbl) {
+      const [head, ...rows] = s.tbl;
+      body = `<div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div>
+        <table class="cmp"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    } else if (s.pricing) {
+      body = `<div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div>
+        <div class="plans-mini">${DATA.plans.map(p => `<div class="plan-mini ${p.id==='lifetime'?'best':''}"><div class="pn">${esc(p[LANG])}</div><div class="pp">${esc(p.price)}</div><div class="pd">${esc(p['dur_'+LANG])}</div></div>`).join('')}</div>
+        <div class="cta-box">${esc(s.cta)}</div></div>`;
+    } else {
+      body = `<div><div class="kicker">${esc(s.k)}</div><div class="slide-title">${esc(s.t)}</div>
+        <div class="bullets">${s.b.map(x => `<div class="bullet">${esc(x)}</div>`).join('')}</div></div>`;
     }
+    document.getElementById('stage').innerHTML = `${body}
+      <div class="stage-foot"><span>${esc(DATA.name)} • ${esc(u.offlineBadge)}</span><strong style="color:var(--accent);direction:ltr">${IDX + 1} / ${slides.length}</strong></div>`;
+    document.getElementById('dots').innerHTML = slides.map((_, i) =>
+      `<button class="dot ${i===IDX?'active':''}" aria-label="Slide ${i+1}" onclick="go(${i})"></button>`
+    ).join('');
+    document.getElementById('prevBtn').textContent = (LANG === 'ar' ? '→ ' : '← ') + u.prev;
+    document.getElementById('nextBtn').textContent = u.next + (LANG === 'ar' ? ' ←' : ' →');
+    document.getElementById('prevBtn').disabled = IDX === 0;
+    document.getElementById('nextBtn').disabled = IDX === slides.length - 1;
+  }
 
-    function go(i) { idx = Math.max(0, Math.min(DECK.slides.length - 1, i)); render(); }
-    document.getElementById('prevBtn').onclick = () => go(idx - 1);
-    document.getElementById('nextBtn').onclick = () => go(idx + 1);
-    document.getElementById('fsBtn').onclick = () => {
-      const el = document.getElementById('stage');
-      if (document.fullscreenElement) document.exitFullscreen();
-      else el.requestFullscreen?.();
-    };
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') go(idx + 1);
-      if (e.key === 'ArrowLeft') go(idx - 1);
-    });
-    let tx = 0;
-    const st = document.getElementById('stage');
-    st.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, {passive:true});
-    st.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - tx;
-      if (dx < -45) go(idx + 1);
-      if (dx > 45) go(idx - 1);
-    }, {passive:true});
-    render();
-  </script>
+  function go(i) {
+    const max = DATA.slides[LANG].length - 1;
+    IDX = Math.max(0, Math.min(max, i));
+    renderSlide();
+  }
+
+  function setLang(lang) {
+    LANG = DATA.ui[lang] ? lang : 'ar';
+    localStorage.setItem('siteLang_flipcalc_local', LANG);
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
+    const u = DATA.ui[LANG];
+    document.getElementById('dlPptx').textContent = '⬇ ' + u.downloadPptx;
+    document.getElementById('fsBtn').textContent = '⛶ ' + u.fullscreen;
+    if (document.getElementById('slideHint')) document.getElementById('slideHint').textContent = u.slideHint;
+    if (document.getElementById('orderTop')) {
+      document.getElementById('orderTop').textContent = u.orderBtn;
+      document.getElementById('orderTop').href = mailHref(LANG);
+    }
+    if (document.getElementById('openDeckBtn')) document.getElementById('openDeckBtn').textContent = '↗ ' + u.openDeck;
+    if (document.getElementById('backBtn')) document.getElementById('backBtn').textContent = u.back;
+    if (document.getElementById('heroBadge')) document.getElementById('heroBadge').textContent = u.offlineBadge;
+    if (document.getElementById('heroTitle')) document.getElementById('heroTitle').textContent = DATA.headline[LANG];
+    if (document.getElementById('heroLead')) document.getElementById('heroLead').textContent = DATA.lead[LANG];
+    if (document.getElementById('orderHero')) {
+      document.getElementById('orderHero').textContent = u.orderBtn;
+      document.getElementById('orderHero').href = mailHref(LANG);
+    }
+    if (document.getElementById('featTitle')) document.getElementById('featTitle').textContent = u.featuresTitle;
+    if (document.getElementById('featGrid')) {
+      document.getElementById('featGrid').innerHTML = DATA.features[LANG].map(([t,d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+    }
+    if (document.getElementById('plansTitle')) document.getElementById('plansTitle').textContent = u.plansTitle;
+    if (document.getElementById('plansGrid')) {
+      document.getElementById('plansGrid').innerHTML = DATA.plans.map(p => `<div class="card ${p.id==='lifetime'?'best-card':''}"><h3>${esc(p[LANG])}</h3><div class="price">${esc(p.price)}</div><p>${esc(p['dur_'+LANG])}</p></div>`).join('');
+    }
+    if (document.getElementById('howTitle')) document.getElementById('howTitle').textContent = u.howTitle;
+    if (document.getElementById('howList')) document.getElementById('howList').innerHTML = u.howSteps;
+    if (document.getElementById('ftPrivacy')) document.getElementById('ftPrivacy').textContent = u.privacy;
+    if (document.getElementById('ftAllApps')) document.getElementById('ftAllApps').textContent = u.allApps;
+    if (document.getElementById('ftNote')) document.getElementById('ftNote').textContent = u.footerNote;
+    renderSlide();
+  }
+
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.getElementById('prevBtn').onclick = () => go(IDX - 1);
+  document.getElementById('nextBtn').onclick = () => go(IDX + 1);
+  document.getElementById('fsBtn').onclick = () => {
+    const el = document.getElementById('stage');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else el.requestFullscreen?.();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(LANG === 'ar' ? IDX - 1 : IDX + 1);
+    if (e.key === 'ArrowLeft') go(LANG === 'ar' ? IDX + 1 : IDX - 1);
+  });
+  let tx = 0;
+  const st = document.getElementById('stage');
+  st.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, {passive:true});
+  st.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - tx;
+    if (Math.abs(dx) > 45) go((dx < 0) ^ (LANG === 'ar') ? IDX + 1 : IDX - 1);
+  }, {passive:true});
+  setLang(LANG);
+    </script>
 </body>
 </html>
