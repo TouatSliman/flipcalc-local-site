@@ -1,0 +1,8 @@
+{
+  "latestVersion": "1.0.0",
+  "latestBuild": 1,
+  "downloadUrl": "https://touatsliman.github.io/flipcalc-local-site/",
+  "releaseNotes": "Initial v1.0 release with offline US/UK/EU reseller fee rules, inventory log, profit charts, and EN/FR/AR RTL support.",
+  "forceUpdate": false,
+  "publishedAt": "2026-12-30"
+}
